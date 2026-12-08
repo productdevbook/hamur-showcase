@@ -10,7 +10,7 @@ export default function App() {
       tagPriority: "critical",
       innerHTML: () => {
         try {
-          const saved = localStorage.getItem("crumb-club-theme")
+          const saved = localStorage.getItem("hamur-showcase-theme")
           const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches)
           document.documentElement.classList.toggle("dark", dark)
         } catch { }

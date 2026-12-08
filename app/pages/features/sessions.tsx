@@ -27,7 +27,7 @@ function CookieCard() {
   const session = useAsyncData(readSession, undefined, { server: false })
   const save = useAction(saveGreeting)
   const [greeting, setGreeting] = useState("Merhaba")
-  const [unit, setUnit] = useCookie<"celsius" | "fahrenheit">("crumb-unit", { default: () => "celsius", maxAge: 60 * 60 * 24 * 365 })
+  const [unit, setUnit] = useCookie<"celsius" | "fahrenheit">("temperature-unit", { default: () => "celsius", maxAge: 60 * 60 * 24 * 365 })
   const [visible, setVisible] = useState("…")
   useEffect(() => { setVisible(document.cookie.split("; ").map((part) => part.split("=")[0]).filter(Boolean).join(", ") || "none") }, [unit])
   return <Demo className="grid gap-5">
@@ -37,7 +37,7 @@ function CookieCard() {
     </form>
     <div className="grid">
       <Readout label="httpOnly cookie, read by the server">{session.data?.greeting ?? "—"}</Readout>
-      <Readout label='useCookie("crumb-unit")'>
+      <Readout label='useCookie("temperature-unit")'>
         <button type="button" className="underline underline-offset-2" onClick={() => setUnit(unit === "celsius" ? "fahrenheit" : "celsius")}>{unit}</button>
       </Readout>
       <Readout label="document.cookie can see">{visible}</Readout>
@@ -68,7 +68,7 @@ export const countSession = defineHandler({
 
 setCookie(event, "greeting", greeting, { httpOnly: true, sameSite: "lax", maxAge: 600 })`}</Code>
       <Code file="app/pages/features/sessions.tsx">{`
-const [unit, setUnit] = useCookie("crumb-unit", { default: () => "celsius" })`}</Code>
+const [unit, setUnit] = useCookie("temperature-unit", { default: () => "celsius" })`}</Code>
     </Section>
   </FeaturePage>
 }

@@ -58,7 +58,7 @@ export const head = (({ data }) => ({
   seo: { ogTitle: data.ogTitle, ogType: "article" },
 })) satisfies LoadHead<typeof load>`}</Code>
       <Code file="hamur.config.ts">{`
-app: { head: { titleTemplate: "%s · Crumb Club" } }`}</Code>
+app: { head: { titleTemplate: "%s · Hamur Showcase" } }`}</Code>
     </Section>
   </FeaturePage>
 }

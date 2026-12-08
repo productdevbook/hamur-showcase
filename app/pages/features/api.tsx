@@ -90,7 +90,7 @@ export const robotsDemo = defineHandler({
   handler(_, { event }) { setHeader(event, "content-type", "text/plain"); return "User-agent: *" },
 })`}</Code>
       <Code file="hamur.config.ts">{`
-server: { openapi: { info: { title: "Crumb Club API", version: "1.0.0" }, ui: "scalar" } }`}</Code>
+server: { openapi: { info: { title: "Hamur Showcase API", version: "1.0.0" }, ui: "scalar" } }`}</Code>
     </Section>
   </FeaturePage>
 }

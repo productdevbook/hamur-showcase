@@ -1,4 +1,4 @@
-# Crumb Club
+# Hamur Showcase
 
 A working demo of each Hamur feature, built with Hamur and React. Each page shows one part of Hamur with the demo, the code behind it and a link to the docs.
 

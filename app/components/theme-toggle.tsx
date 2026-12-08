@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Moon, Sun } from "lucide-react"
 import { Button } from "#app/components/ui/button.tsx"
 
-export const themeKey = "crumb-club-theme"
+export const themeKey = "hamur-showcase-theme"
 
 /** Switches between light and dark; the first visit follows the system. The choice is kept in localStorage. */
 export function ThemeToggle() {

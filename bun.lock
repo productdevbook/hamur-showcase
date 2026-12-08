@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "crumb-club",
+      "name": "hamur-showcase",
       "dependencies": {
         "@hamur/adapter-react": "^0.0.4",
         "@hamur/db": "^0.0.4",

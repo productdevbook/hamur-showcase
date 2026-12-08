@@ -8,12 +8,12 @@ export default defineConfig({
   modules: [devtools, db, tailwind],
   db: { migrate: "start" },
   app: {
-    head: { titleTemplate: "%s · Crumb Club" },
+    head: { titleTemplate: "%s · Hamur Showcase" },
     navigation: { pendingMs: 400 },
   },
   server: {
     syncedState: true,
-    openapi: { info: { title: "Crumb Club API", version: "1.0.0" }, ui: "scalar" },
+    openapi: { info: { title: "Hamur Showcase API", version: "1.0.0" }, ui: "scalar" },
     cache: { statusHeader: true },
   },
   devServer: { tasks: true },
