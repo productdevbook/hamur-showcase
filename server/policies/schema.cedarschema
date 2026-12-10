@@ -1,0 +1,5 @@
+entity Role;
+entity User in [Role];
+entity Recipe { owner: User, secret: Bool };
+
+action view, edit appliesTo { principal: [User], resource: [Recipe] };

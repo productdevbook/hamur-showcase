@@ -23,8 +23,8 @@ bun run preview
 | Group | Pages |
 | --- | --- |
 | Routing | File routes, layouts, navigation, loading and errors, rendering modes, head and SEO |
-| Data | Page loaders, async data, streaming and islands |
-| Server | Typed handlers, HTTP endpoints, forms, middleware, database, key-value storage, caching, cookies and sessions, background tasks |
+| Data | Page loaders, async data, pagination, Markdown, streaming and islands |
+| Server | Typed handlers, HTTP endpoints, GraphQL, forms, middleware, database, key-value storage, caching, authorization, cookies and sessions, app events, locks, signed URLs, background tasks |
 | Realtime | Live data, WebSockets, presence, event streams, synced state |
 | Client | App state, optimistic UI |
 | Tooling | Logs and tracing, testing, DevTools and MCP |
@@ -41,5 +41,6 @@ bun test
 ## Known Hamur issues
 
 - [#218](https://github.com/productdevbook/hamur/issues/218): leaving a WebSocket page logs an `InvalidAccessError` in the browser. The demos still work.
+- [#221](https://github.com/productdevbook/hamur/issues/221): a handler that returns the Markdown AST fails typecheck, so the Markdown demo casts it.
 
 Anyone who opens the app can write to its guestbook, chat and shout box. Do not deploy it as-is where strangers can reach it.

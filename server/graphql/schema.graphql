@@ -1,0 +1,27 @@
+"""
+A bread from the breads table.
+"""
+type Bread {
+  id: ID!
+  name: String!
+  origin: String!
+  hydration: Int!
+  "Other breads from the same country."
+  neighbours: [Bread!]!
+}
+
+type Query {
+  breads(origin: String, first: Int = 5): [Bread!]!
+  bread(id: ID!): Bread
+  origins: [String!]!
+}
+
+type Subscription {
+  "Counts down while a dough proofs, one event a second."
+  proof(minutes: Int = 5): ProofTick!
+}
+
+type ProofTick {
+  left: Int!
+  done: Boolean!
+}

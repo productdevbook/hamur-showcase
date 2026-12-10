@@ -1,0 +1,15 @@
+query BreadsFrom($origin: String) {
+  breads(origin: $origin, first: 8) {
+    id
+    name
+    hydration
+  }
+  origins
+}
+
+subscription Proof($minutes: Int) {
+  proof(minutes: $minutes) {
+    left
+    done
+  }
+}

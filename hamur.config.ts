@@ -15,6 +15,7 @@ export default defineConfig({
     syncedState: true,
     openapi: { info: { title: "Hamur Showcase API", version: "1.0.0" }, ui: "scalar" },
     cache: { statusHeader: true },
+    graphql: { limits: { depth: 6, cost: 500 } },
   },
   devServer: { tasks: true },
   scheduledTasks: { "*/1 * * * *": "heartbeat" },
