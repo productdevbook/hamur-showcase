@@ -1,0 +1,13 @@
+title: Country sourdough
+yield: 2 loaves
+
+- Bread flour | 900
+- Whole wheat flour | 100
+- Water | 750
+- Levain | 200
+- Salt | 20
+
+1. Mix the flours with water and rest for an hour.
+2. Add the levain and salt, then fold every 30 minutes for three hours.
+3. Shape, proof overnight in the fridge.
+4. Bake in a hot, covered pot for 45 minutes.

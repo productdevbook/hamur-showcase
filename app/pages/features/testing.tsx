@@ -1,4 +1,5 @@
-import { Code, FeaturePage, Prose, Section } from "#app/components/feature-page.tsx"
+import LoafCounter from "#app/components/demos/loaf-counter.tsx"
+import { Code, Demo, FeaturePage, Prose, Section } from "#app/components/feature-page.tsx"
 
 export default function TestingDemo() {
   return <FeaturePage slug="testing">
@@ -37,6 +38,35 @@ test("claimName refuses a short name", async () => {
 test("claimName answers 409 for a taken name", async () => {
   const response = await callHandler(claimName, mockEvent("/", { body: { name: "taken" } }))
   expect(response.status).toBe(409)
+})`}</Code>
+    </Section>
+    <Section title="Components">
+      <Demo><LoafCounter start={2} /></Demo>
+      <Prose><p>The counter above is the component under test. <code>renderSuspended</code> renders it on the server with typed props and needs no browser. <code>mountSuspended</code> bundles it, opens it in a real browser, clicks it and gives it new props; guard it with <code>hasBrowser()</code> so a machine without Chrome skips it.</p></Prose>
+      <Code file="test/component.test.ts">{`
+import { hasBrowser } from "hamur/test"
+import { mountSuspended, renderSuspended } from "@hamur/test-utils/react"
+import { expect, mock, test } from "bun:test"
+import type LoafCounter from "../app/components/demos/loaf-counter.tsx"
+
+// This app's pwa module imports a generated file the test loader does not serve.
+mock.module("#hamur/pwa/options", () => ({ default: { registerType: "prompt" } }))
+
+test("renders on the server with its props", async () => {
+  const { html } = await renderSuspended<typeof LoafCounter>("app/components/demos/loaf-counter.tsx", { props: { start: 3, label: "Rye" } })
+  expect(html).toContain("Rye")
+})
+
+test.skipIf(!hasBrowser())("counts a click and takes new props", async () => {
+  const counter = await mountSuspended<typeof LoafCounter>("app/components/demos/loaf-counter.tsx", { props: { start: 0 } })
+  try {
+    await counter.click("button[aria-label='One more']")
+    expect(await counter.text("output")).toBe("1")
+    await counter.setProps({ start: 5 })
+    expect(await counter.text("output")).toBe("5")
+  } finally {
+    await counter.unmount()
+  }
 })`}</Code>
     </Section>
     <Section title="Run them">

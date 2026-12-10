@@ -1,0 +1,9 @@
+{
+  "i18n": {
+    "greeting": "Merhaba, {name}!",
+    "loaves": "{count, plural, =0 {Henüz ekmek yok} other {Fırında # ekmek var}}",
+    "baked": "{date} tarihinde pişti",
+    "price": "Fiyat: {price}",
+    "api": "Bu cümle sunucuda çevrildi."
+  }
+}

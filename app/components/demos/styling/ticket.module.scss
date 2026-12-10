@@ -1,0 +1,32 @@
+@use "sass:color";
+
+$crust: #b9783a;
+$radius: 0.75rem;
+
+@mixin stripe($color, $size: 6px) {
+  background-image: repeating-linear-gradient(135deg, transparent 0 $size, color.adjust($color, $alpha: -0.82) $size ($size * 2));
+}
+
+.ticket {
+  @include stripe($crust);
+  border: 1px solid color.adjust($crust, $lightness: 15%);
+  border-radius: $radius;
+  padding: 1rem;
+  display: grid;
+  gap: 0.25rem;
+
+  .label {
+    font-size: 0.75rem;
+    color: color.adjust($crust, $lightness: -12%);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &:hover {
+    border-color: $crust;
+  }
+}
+
+:global(.dark) .ticket .label {
+  color: color.adjust($crust, $lightness: 18%);
+}

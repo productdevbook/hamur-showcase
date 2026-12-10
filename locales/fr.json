@@ -1,0 +1,9 @@
+{
+  "i18n": {
+    "greeting": "Bonjour, {name} !",
+    "loaves": "{count, plural, =0 {Pas encore de pain} one {# pain au four} other {# pains au four}}",
+    "baked": "Cuit le {date}",
+    "price": "Prix : {price}",
+    "api": "Cette phrase a été traduite sur le serveur."
+  }
+}

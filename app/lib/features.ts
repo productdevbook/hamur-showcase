@@ -1,8 +1,8 @@
 /** Every feature the showcase demonstrates, in reading order. The index and each demo page read this list. */
 export type Feature = { slug: string; title: string; summary: string; group: Group; docs: readonly string[] }
-export type Group = "Routing" | "Data" | "Server" | "Realtime" | "Client" | "Tooling"
+export type Group = "Routing" | "Data" | "Server" | "Realtime" | "Client" | "Modules" | "Tooling"
 
-export const groups: Group[] = ["Routing", "Data", "Server", "Realtime", "Client", "Tooling"]
+export const groups: Group[] = ["Routing", "Data", "Server", "Realtime", "Client", "Modules", "Tooling"]
 
 export const features = [
   { slug: "routing", group: "Routing", title: "File routes", summary: "A file is a route. Dynamic segments, query strings and typed links.", docs: ["routing"] },
@@ -37,6 +37,21 @@ export const features = [
   { slug: "synced-state", group: "Realtime", title: "Synced state", summary: "One value shared by every open tab.", docs: ["realtime"] },
   { slug: "state", group: "Client", title: "App state", summary: "SSR-safe state, cookies, online status and relative time.", docs: ["state"] },
   { slug: "optimistic", group: "Client", title: "Optimistic UI", summary: "Show the result before the server answers; roll back on failure.", docs: ["forms-and-login"] },
+  { slug: "auth", group: "Modules", title: "Auth", summary: "Sign up, log in and guard handlers with a sealed session.", docs: ["auth"] },
+  { slug: "blob", group: "Modules", title: "Blob storage", summary: "Upload, list, serve and delete files with a driver.", docs: ["blob"] },
+  { slug: "content", group: "Modules", title: "Content", summary: "Markdown collections you query like a table.", docs: ["content"] },
+  { slug: "mail", group: "Modules", title: "Mail", summary: "Templates in React, sent through a transport or the dev outbox.", docs: ["mail"] },
+  { slug: "notifications", group: "Modules", title: "Notifications", summary: "One call reaches the database, mail and live channels.", docs: ["notifications"] },
+  { slug: "i18n", group: "Modules", title: "i18n", summary: "Messages with plurals, numbers and dates in every locale.", docs: ["i18n"] },
+  { slug: "image", group: "Modules", title: "Images", summary: "Resized, modern formats and blur placeholders.", docs: ["image"] },
+  { slug: "og-image", group: "Modules", title: "Open Graph images", summary: "A share image drawn from a page template.", docs: ["og-image"] },
+  { slug: "pwa", group: "Modules", title: "PWA", summary: "Web app manifest, install prompt and update flags.", docs: ["pwa"] },
+  { slug: "seo", group: "Modules", title: "SEO", summary: "Sitemap, robots, schema.org and share links.", docs: ["seo"] },
+  { slug: "scripts", group: "Modules", title: "Third-party scripts", summary: "Load scripts on a trigger, with consent and a queued proxy.", docs: ["scripts"] },
+  { slug: "fonts", group: "Modules", title: "Fonts", summary: "Web fonts resolved, subset and preloaded at build.", docs: ["fonts"] },
+  { slug: "icons", group: "Modules", title: "Icons", summary: "Iconify collections and your own SVGs as components.", docs: ["icons"] },
+  { slug: "styling", group: "Modules", title: "CSS compilers", summary: "CSS modules, Sass and PostCSS beside Tailwind.", docs: ["styling"] },
+  { slug: "vite-plugins", group: "Modules", title: "Vite plugins", summary: "Run the Rollup hooks of a Vite plugin in the build.", docs: ["vite-plugins"] },
   { slug: "observability", group: "Tooling", title: "Logs and tracing", summary: "Structured logs and trace ids for every request.", docs: ["observability"] },
   { slug: "testing", group: "Tooling", title: "Testing", summary: "Boot the app in a test and request it.", docs: ["testing"] },
   { slug: "devtools", group: "Tooling", title: "DevTools and MCP", summary: "A dev panel and an endpoint your editor's agent can ask.", docs: ["devtools", "mcp"] },
@@ -44,30 +59,6 @@ export const features = [
 
 /** The slug of a feature; `/features/<slug>` is a page for each one, so links to it are typed. */
 export type FeatureSlug = (typeof features)[number]["slug"]
-
-/** First-party modules; the ones this app installs have a demo above. */
-export const modules: { name: string; summary: string; used?: string }[] = [
-  { name: "db", summary: "SQL database and migrations", used: "database" },
-  { name: "tailwind", summary: "Tailwind CSS 4 through Oxide, without PostCSS", used: "routing" },
-  { name: "devtools", summary: "Dev panel with tabs from modules", used: "devtools" },
-  { name: "auth", summary: "Sessions, providers and guards" },
-  { name: "blob", summary: "File storage with drivers" },
-  { name: "content", summary: "Markdown and data collections" },
-  { name: "css", summary: "CSS compilers and preprocessors" },
-  { name: "fonts", summary: "Font providers and preloading" },
-  { name: "i18n", summary: "Routing and messages for every library" },
-  { name: "icon", summary: "Icon collections as components" },
-  { name: "image", summary: "Image optimisation and responsive images" },
-  { name: "mail", summary: "Mail with MIME, transports and an outbox" },
-  { name: "notifications", summary: "Notifications by mail and webhook" },
-  { name: "og-image", summary: "Open Graph images from a page" },
-  { name: "pwa", summary: "Web app manifest and service worker" },
-  { name: "scripts", summary: "Third-party scripts with a loading policy" },
-  { name: "seo", summary: "Meta tags, sitemap and robots" },
-  { name: "test-utils", summary: "Helpers to test a Hamur app" },
-  { name: "vite-compat", summary: "Run Vite plugins in a Hamur build" },
-  { name: "alpine", summary: "Alpine.js for html apps" },
-]
 
 export const docsUrl = (slug: string) => `https://server.hamur.dev/${slug}`
 export const featureBySlug = (slug: FeatureSlug): Feature => features.find((feature) => feature.slug === slug)!

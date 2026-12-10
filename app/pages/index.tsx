@@ -1,6 +1,5 @@
 import { Link, useHead } from "@hamur/adapter-react"
-import { ArrowUpRight } from "lucide-react"
-import { docsUrl, features, groups, modules } from "#app/lib/features.ts"
+import { features, groups } from "#app/lib/features.ts"
 
 export default function Home() {
   useHead({ title: "Features", meta: [{ name: "description", content: "A working demo of each Hamur feature, with the code behind it and a link to the docs." }] })
@@ -20,19 +19,6 @@ export default function Home() {
           </li>)}
         </ul>
       </section>)}
-
-      <section aria-labelledby="group-modules">
-        <h2 id="group-modules" className="m-0 text-sm font-medium text-muted-foreground">Modules</h2>
-        <p className="mt-1 mb-0 text-sm text-muted-foreground">First-party packages that extend Hamur at build time. This app installs db, tailwind and devtools.</p>
-        <ul className="mt-3 mb-0 list-none divide-y border-y p-0">
-          {modules.map((module) => <li key={module.name}>
-            <a href={docsUrl(module.name === "db" ? "database" : module.name === "tailwind" ? "styling" : module.name)} className="group grid gap-0.5 py-3 sm:flex sm:items-baseline sm:justify-between sm:gap-6">
-              <span className="font-mono text-[13px] group-hover:underline group-hover:underline-offset-4">@hamur/{module.name}</span>
-              <span className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground sm:justify-end">{module.used && <span className="shrink-0 rounded-full border px-1.5 text-[11px]">installed</span>}<span className="sm:truncate">{module.summary}</span><ArrowUpRight className="size-3.5 shrink-0" /></span>
-            </a>
-          </li>)}
-        </ul>
-      </section>
     </div>
   </main>
 }
