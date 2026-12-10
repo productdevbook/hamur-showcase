@@ -39,7 +39,7 @@ export function Demo({ children, className }: { children?: ReactNode; className?
   return <div className={cn("grid-cols-1 rounded-xl border p-5", className)}>{children}</div>
 }
 
-/** Source code with the file it lives in. Common indentation is removed, so a sample can be indented in its file (hamur#149). */
+/** Source code with the file it lives in. Common indentation is removed, so a sample can be indented in its file. */
 export function Code({ file, children }: { file?: string; children: string }) {
   const lines = children.replace(/^\n+|\s+$/g, "").split("\n")
   const indent = Math.min(...lines.filter((line) => line.trim()).map((line) => /^ */.exec(line)![0].length))

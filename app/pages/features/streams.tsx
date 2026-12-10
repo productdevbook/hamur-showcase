@@ -8,7 +8,6 @@ type Tick = { n: number; label: string }
 function Launch() {
   const [ticks, setTicks] = useState<Tick[]>([])
   const [running, setRunning] = useState(false)
-  const [slow, setSlow] = useState(false)
   const controller = useRef<AbortController | null>(null)
   useEffect(() => () => controller.current?.abort(), [])
   async function start() {
@@ -17,14 +16,11 @@ function Launch() {
     controller.current = abort
     setTicks([])
     setRunning(true)
-    const timer = setTimeout(() => setSlow(true), 2500)
     try {
       for await (const event of $fetch.stream("/api/launch", { signal: abort.signal })) {
-        clearTimeout(timer)
-        setSlow(false)
         setTicks((list) => [...list, event.data as Tick])
       }
-    } catch { } finally { clearTimeout(timer); setRunning(false) }
+    } catch { } finally { setRunning(false) }
   }
   const last = ticks.at(-1)
   return <Demo className="grid gap-4">
@@ -36,7 +32,6 @@ function Launch() {
       {ticks.map((tick) => <li key={tick.n} className="animate-in fade-in">data: {JSON.stringify(tick)}</li>)}
       {ticks.length > 0 && !running && <li className="animate-in fade-in">event: end</li>}
     </ol>
-    {slow && running && <p className="m-0 rounded-lg bg-muted/60 px-3 py-2 text-xs leading-5 text-muted-foreground animate-in fade-in"><code className="font-mono text-foreground">hamur dev</code> sends a streamed answer only when it ends (<a href="https://github.com/productdevbook/hamur/issues/136" className="underline underline-offset-2 hover:text-foreground">hamur#136</a>), so the events arrive together. A build streams them one by one.</p>}
   </Demo>
 }
 

@@ -11,7 +11,7 @@ bun run dev
 
 Open `http://localhost:3000`. Bun 1.4.4 or newer is required. SQLite initializes from `server/db/migrations/` and keeps its data in `.data/db.sqlite`.
 
-Under `hamur dev`, live handlers can stall ([#136](https://github.com/productdevbook/hamur/issues/136)), so the live data and presence demos may wait. A build runs every demo:
+To run a production build:
 
 ```sh
 bun run build
@@ -38,14 +38,8 @@ bun run typecheck
 bun test
 ```
 
-## Hamur issues this app works around
+## Known Hamur issues
 
-| Issue | Workaround |
-| --- | --- |
-| [#136](https://github.com/productdevbook/hamur/issues/136) Live handlers never answer under `hamur dev` | The live pages say when a stream stalls; a build works. |
-| [#145](https://github.com/productdevbook/hamur/issues/145) `Serialized<T>` types an object with `name` and `message` as `Error` | A guestbook entry calls its message `text`. |
-| [#146](https://github.com/productdevbook/hamur/issues/146) `DevOnly` shows its fallback in the browser under `hamur dev` | The demos do not use `DevOnly`. |
-| [#149](https://github.com/productdevbook/hamur/issues/149) The dev JSX locator edits template literals | Code samples that hold components are indented; `Code` removes the indent. |
-| [#152](https://github.com/productdevbook/hamur/issues/152) A string holding `process.env.NAME` fails the build | No code sample holds such a string. |
+- [#218](https://github.com/productdevbook/hamur/issues/218): leaving a WebSocket page logs an `InvalidAccessError` in the browser. The demos still work.
 
 Anyone who opens the app can write to its guestbook, chat and shout box. Do not deploy it as-is where strangers can reach it.

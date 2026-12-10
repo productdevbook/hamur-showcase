@@ -4,7 +4,6 @@ import { useState } from "react"
 import { claimName, countdown, lookupCountry } from "#server"
 import { Button } from "#app/components/ui/button.tsx"
 import { Input } from "#app/components/ui/input.tsx"
-import { StalledNote } from "#app/components/demos/live-status.tsx"
 import { Code, Demo, FeaturePage, Prose, Section } from "#app/components/feature-page.tsx"
 
 function ClaimName() {
@@ -50,14 +49,12 @@ function BatchDemo() {
 function CountdownDemo() {
   const [values, setValues] = useState<number[]>([])
   const [running, setRunning] = useState(false)
-  const [slow, setSlow] = useState(false)
   async function start() {
     setValues([])
     setRunning(true)
-    const timer = setTimeout(() => setSlow(true), 4000)
     try {
-      for await (const value of await countdown(5)) { clearTimeout(timer); setSlow(false); setValues((list) => [...list, value]) }
-    } catch { } finally { clearTimeout(timer); setRunning(false) }
+      for await (const value of await countdown(5)) { setValues((list) => [...list, value]) }
+    } catch { } finally { setRunning(false) }
   }
   return <Demo className="grid gap-3">
     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -65,7 +62,6 @@ function CountdownDemo() {
       <Button size="sm" variant="outline" disabled={running} onClick={() => void start()}>Count down from 5</Button>
     </div>
     <ol className="m-0 flex min-h-8 flex-wrap gap-1.5 p-0">{values.map((value) => <li key={value} className="grid size-8 list-none place-items-center rounded-md border font-mono text-sm tabular-nums animate-in fade-in zoom-in-90">{value}</li>)}</ol>
-    <StalledNote status={slow && running ? "stalled" : "live"} />
   </Demo>
 }
 

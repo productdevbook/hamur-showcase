@@ -1,5 +1,5 @@
 import { Suspense } from "react"
-import { Await, ClientOnly, defineLazyHydrationComponent, useData, useDeferred, useHydrated } from "@hamur/adapter-react"
+import { Await, ClientOnly, DevOnly, defineLazyHydrationComponent, useData, useDeferred, useHydrated } from "@hamur/adapter-react"
 import { At, Code, Demo, FeaturePage, Prose, Readout, Section } from "#app/components/feature-page.tsx"
 import type { Route } from "./+types/streaming"
 
@@ -51,9 +51,10 @@ export default function StreamingDemo() {
       <Demo className="grid py-2">
         <Readout label="useHydrated()">{hydrated ? "true" : "false"}</Readout>
         <Readout label="<ClientOnly>"><ClientOnly fallback="…"><BrowserLanguage /></ClientOnly></Readout>
+        <Readout label="<DevOnly>"><DevOnly fallback="a build">hamur dev</DevOnly></Readout>
       </Demo>
       <Demo><LazyCounter /></Demo>
-      <Prose><p><code>&lt;DevOnly&gt;</code> renders its children only under <code>hamur dev</code>. It is left out of this demo for now: in this version the browser renders its fallback in dev (<a href="https://github.com/productdevbook/hamur/issues/146" className="text-foreground underline underline-offset-4">hamur#146</a>).</p><p>Pages can also be islands: with <code>experimental.islands</code>, a page with <code>meta.hydrate = "islands"</code> ships no JavaScript except its <code>&lt;Island&gt;</code> components. Islands hydrate only in a build.</p></Prose>
+      <Prose><p><code>&lt;DevOnly&gt;</code> renders its children only under <code>hamur dev</code> and its fallback in a build, which drops the children's code.</p><p>Pages can also be islands: with <code>experimental.islands</code>, a page with <code>meta.hydrate = "islands"</code> ships no JavaScript except its <code>&lt;Island&gt;</code> components. Islands hydrate only in a build.</p></Prose>
     </Section>
     <Section title="How it works">
       <Code file="app/pages/features/streaming.load.ts">{`

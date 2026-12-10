@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { visitorName, visitors } from "#server"
 import { useLive } from "#hooks/use-live"
-import { LiveBadge, StalledNote } from "#app/components/demos/live-status.tsx"
+import { LiveBadge } from "#app/components/demos/live-status.tsx"
 import { Code, Demo, FeaturePage, Prose, Section } from "#app/components/feature-page.tsx"
 
 type Member = { id: string; data?: { name: string } }
@@ -24,7 +24,6 @@ export default function PresenceDemo() {
             {member.data?.name ?? member.id}{member.id === me && <span className="text-xs text-muted-foreground">you</span>}
           </li>)}
         </ul>
-        <StalledNote status={me ? status : "connecting"} />
       </Demo>
       <Prose><p>Your name lives in a cookie, so all tabs of this browser count once. Open the page in a private window to see a second visitor join, and close it to see them leave.</p></Prose>
     </Section>

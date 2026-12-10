@@ -4,7 +4,7 @@ import { serverClock, shout, shouts } from "#server"
 import { useLive } from "#hooks/use-live"
 import { Button } from "#app/components/ui/button.tsx"
 import { Input } from "#app/components/ui/input.tsx"
-import { LiveBadge, StalledNote } from "#app/components/demos/live-status.tsx"
+import { LiveBadge } from "#app/components/demos/live-status.tsx"
 import { At, Code, Demo, FeaturePage, Prose, Section } from "#app/components/feature-page.tsx"
 
 type Shout = { text: string; at: string }
@@ -14,7 +14,6 @@ function Clock() {
   return <Demo className="grid gap-3">
     <div className="flex items-center justify-between gap-3"><LiveBadge status={status} /><span className="font-mono text-xs text-muted-foreground">serverClock()</span></div>
     <p className="m-0 font-mono text-3xl font-semibold tracking-tight tabular-nums">{clock ? <At value={clock.now} /> : "--:--:--"}</p>
-    <StalledNote status={status} />
   </Demo>
 }
 

@@ -24,7 +24,7 @@ function Guestbook() {
     ...runs.flatMap((run) => {
       const name = run.formData?.get("name")
       const message = run.formData?.get("message")
-      return typeof name === "string" && typeof message === "string" ? [{ id: -1, name, text: message, createdAt: "" }] : []
+      return typeof name === "string" && typeof message === "string" ? [{ id: -1, name, message, createdAt: "" }] : []
     }),
     ...current,
   ])
@@ -52,7 +52,7 @@ function Guestbook() {
     <ul className="m-0 grid list-none gap-3 p-0">
       {shown.map((entry, index) => <li key={entry.id === -1 ? `pending-${index}` : entry.id} className={cn("grid gap-0.5 border-b pb-3 text-sm last:border-b-0", entry.id === -1 && "opacity-60")}>
         <p className="m-0 flex items-baseline justify-between gap-3"><span className="font-medium">{entry.name}</span><span className="text-xs text-muted-foreground">{entry.id === -1 ? "saving…" : <Time datetime={`${entry.createdAt.replace(" ", "T")}Z`} relative />}</span></p>
-        <p className="m-0 text-muted-foreground">{entry.text}</p>
+        <p className="m-0 text-muted-foreground">{entry.message}</p>
       </li>)}
       {shown.length === 0 && <li className="text-sm text-muted-foreground">No one has signed yet.</li>}
     </ul>

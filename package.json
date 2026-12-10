@@ -17,11 +17,11 @@
     "postinstall": "hamur typegen"
   },
   "dependencies": {
-    "@hamur/adapter-react": "^0.0.4",
-    "@hamur/db": "^0.0.4",
+    "@hamur/adapter-react": "^0.0.5",
+    "@hamur/db": "^0.0.5",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "hamur": "^0.0.4",
+    "hamur": "^0.0.5",
     "lucide-react": "^1.89.0",
     "radix-ui": "^1.8.4",
     "react": "^19.3.1",
@@ -31,8 +31,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@hamur/devtools": "^0.0.4",
-    "@hamur/tailwind": "^0.0.4",
+    "@hamur/devtools": "^0.0.5",
+    "@hamur/tailwind": "^0.0.5",
     "@tailwindcss/node": "^4.3.5",
     "@tailwindcss/oxide": "^4.3.5",
     "@types/bun": "^1.4.4",
