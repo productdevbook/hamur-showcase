@@ -13,7 +13,7 @@
         "@hamur/css": "^0.3.0",
         "@hamur/db": "^0.3.0",
         "@hamur/fonts": "^0.3.0",
-        "@hamur/i18n": "^0.0.5",
+        "@hamur/i18n": "^0.3.0",
         "@hamur/icon": "^0.3.0",
         "@hamur/image": "^0.3.0",
         "@hamur/mail": "^0.3.0",
@@ -137,7 +137,7 @@
 
     "@hamur/fonts": ["@hamur/fonts@0.3.0", "", { "peerDependencies": { "hamur": "0.3.0" } }, "sha512-GFY4A6iEek6Rdbx85bAh8UBjTF557bU6H0MUbn2nyV47QjBQQkOFTlAPRSEKc4ZnnicVMvYkRF+RFv5WOHb78g=="],
 
-    "@hamur/i18n": ["@hamur/i18n@0.0.5", "", { "peerDependencies": { "@angular/core": "^22.3.0", "@hamur/adapter-angular": ">=0.0.5 <0.1.0", "@hamur/adapter-html": ">=0.0.5 <0.1.0", "@hamur/adapter-preact": ">=0.0.5 <0.1.0", "@hamur/adapter-react": ">=0.0.5 <0.1.0", "@hamur/adapter-solid": ">=0.0.5 <0.1.0", "@hamur/adapter-svelte": ">=0.0.5 <0.1.0", "@hamur/adapter-vue": ">=0.0.5 <0.1.0", "@solidjs/web": "^2.0.4", "hamur": "0.0.5", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@angular/core", "@hamur/adapter-angular", "@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-1a0TljbYDyKYy8ltt4cqLpAj0DpP17qAZ7vz/Hc3J8WVVMSI0Rf3W65eN3QcSD43HAXA1oniv/JvARBo8aUJMw=="],
+    "@hamur/i18n": ["@hamur/i18n@0.3.0", "", { "peerDependencies": { "@angular/core": "^22.3.0", "@hamur/adapter-angular": "0.3.0", "@hamur/adapter-html": "0.3.0", "@hamur/adapter-preact": "0.3.0", "@hamur/adapter-react": "0.3.0", "@hamur/adapter-solid": "0.3.0", "@hamur/adapter-svelte": "0.3.0", "@hamur/adapter-vue": "0.3.0", "@solidjs/web": "^2.0.4", "hamur": "0.3.0", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@angular/core", "@hamur/adapter-angular", "@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-yzQLt8NR6cJWPkgs7dxPi2H22inc14EfPkw8GXe58aBCXECNKVLhKKAnZkA/QfibYYL4GneqrgZz38D0dBiVoQ=="],
 
     "@hamur/icon": ["@hamur/icon@0.3.0", "", { "peerDependencies": { "@angular/core": "^22.3.0", "@hamur/adapter-angular": "0.3.0", "@hamur/adapter-html": "0.3.0", "@hamur/adapter-preact": "0.3.0", "@hamur/adapter-react": "0.3.0", "@hamur/adapter-solid": "0.3.0", "@hamur/adapter-svelte": "0.3.0", "@hamur/adapter-vue": "0.3.0", "@solidjs/web": "^2.0.4", "hamur": "0.3.0", "preact": "^11.0.2", "react": "^19.3.1", "solid-js": "^2.0.4", "svelte": "^5.57.2", "vue": "^3.5.44" }, "optionalPeers": ["@angular/core", "@hamur/adapter-angular", "@hamur/adapter-html", "@hamur/adapter-preact", "@hamur/adapter-react", "@hamur/adapter-solid", "@hamur/adapter-svelte", "@hamur/adapter-vue", "@solidjs/web", "preact", "react", "solid-js", "svelte", "vue"] }, "sha512-xX8li2xFCj7+h5LETc5ddzRUSuNJVITCDd0HhlkA7vrO4j/c3VhyuF9uzWXY15NJYVrPkCtnhDaKJAvK4HZX4g=="],
 
