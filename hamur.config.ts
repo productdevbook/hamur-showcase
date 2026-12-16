@@ -19,7 +19,7 @@ import seo from "@hamur/seo"
 import { fromVite } from "@hamur/vite-compat"
 import { buildInfo } from "./vite-plugins.ts"
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ dev, test }) => ({
   framework: "react",
   use: [
     devtools(),
@@ -38,7 +38,7 @@ export default defineConfig(({ mode }) => ({
     }),
     icon({ customCollections: [{ prefix: "bread", dir: "app/assets/icons" }] }),
     image(),
-    mail({ from: "Hamur Showcase <hello@showcase.test>", ...(mode === "production" ? { transport: { type: "outbox" } } : {}) }),
+    mail({ from: "Hamur Showcase <hello@showcase.test>", ...(!dev && !test ? { transport: { type: "outbox" } } : {}) }),
     notifications(),
     ogImage(),
     pwa(),
